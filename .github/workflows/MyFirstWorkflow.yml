@@ -1,0 +1,21 @@
+name: My First Workflow
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+jobs:
+  MyFirstJob:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo ":wave Hello, World!" # first step uses a cli command (on the runner machine)
+      
+      - name: Checkout                  # second step uses a built-in action
+        uses: actions/checkout@v6.0.2
+
+      - name: List files in repository
+        run:  |    
+            echo "The repository ${{  github.repository  }} contains the following files:"
+            tree
+
+        
